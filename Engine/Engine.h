@@ -27,6 +27,7 @@
 #include "Framework/Game.h"
 #include "fmod.hpp"
 #include "Framework/Object.h"
+#include "Editor/Editor.h"
 
 
 #define ENGINE			Engine::Get()
@@ -47,6 +48,7 @@ namespace nu
 		Renderer& GetRenderer() { return m_renderer; }
 		Time& GetTime() { return m_time; }
 		ParticleSystem& GetPS() { return m_particleSystem; }
+		Editor& GetEditor() { return m_editor; }
 
 		Engine(const Engine&) = delete;
 		Engine& operator = (const Engine&) = delete;
@@ -62,6 +64,7 @@ namespace nu
 		Audio m_audio;
 		ParticleSystem m_particleSystem;
 		Time m_time;
+		Editor m_editor;
 	};
 }
 

@@ -33,7 +33,7 @@ namespace nu
 		bool GetButtonReleased(MouseButton button) const { return GetPrevButtonDown(button) && !GetButtonDown(button); }
 
 		glm::vec2 GetMousePosition() const { return m_mousePosition; }
-		glm::vec2 GetMouseDelta() const { return m_mousePosition; }
+		glm::vec2 GetMouseDelta() const { return m_mousePosition - m_prevMousePosition; }
 
 	private:
 		uint32_t GetButtonBit(MouseButton button) const;
@@ -46,5 +46,6 @@ namespace nu
 		uint32_t m_prevButtonStates = 0;
 
 		glm::vec2 m_mousePosition{0,0};
+		glm::vec2 m_prevMousePosition{0,0};
 	};
 }

@@ -17,7 +17,7 @@ namespace nu
 	{
 		glm::vec3 forward = m_owner->GetTransform().Forward();
 
-		m_view = glm::lookAtRH(m_owner->GetTransform().position, m_owner->GetTransform().position + glm::vec3{0, 0, -1}, glm::vec3{0, 1, 0});
+		m_view = glm::lookAtRH(m_owner->GetTransform().position, m_owner->GetTransform().position + forward, glm::vec3{0, 1, 0});
 		m_projection = glm::perspective(glm::radians(m_fov), m_aspectRatio, 0.01f, 200.0f);
 	}
 
@@ -30,5 +30,12 @@ namespace nu
 		JSON_READ_NAME(value, "fov", m_fov);
 		JSON_READ_NAME(value, "near_plane", m_nearPlane);
 		JSON_READ_NAME(value, "far_plane", m_farPlane);
+	}
+
+	void CameraComponent::UpdateGui()
+	{
+		ImGui::DragFloat("FCV", &m_fov, 0.1f);
+		ImGui::DragFloat("Near Plane", &m_nearPlane, 1.0f);
+		ImGui::DragFloat("Far Plane", &m_farPlane, 1.0f);
 	}
 }

@@ -34,9 +34,12 @@ int main()
     while (!quit)
     {
 
+        // UPDATE
         SDL_Event event;
         while (SDL_PollEvent(&event))
         {
+            Engine::Get().GetEditor().ProcessEvent(event);
+
             if (event.type == SDL_EVENT_QUIT)
             {
                 quit = true;
@@ -47,19 +50,26 @@ int main()
             }
         }
 
-        // UPDATE
+        // ENGINE
         Engine::Get().Update();
         float dt = Engine::Get().GetTime().GetDeltaTime();
         float time = Engine::Get().GetTime().GetTime();
 
 
-
+        // SCENE
         scene.Update(dt);
+
+        // EDITOR
+        Engine::Get().GetEditor().BeginFrame();
+        Engine::Get().GetEditor().Update(scene);
 
         // RENDER
         Engine::Get().GetRenderer().BeginFrame();
 
         scene.Draw(Engine::Get().GetRenderer());
+
+        Engine::Get().GetRenderer().EndRenderPass();
+        Engine::Get().GetEditor().Draw(Engine::Get().GetRenderer());
 
         Engine::Get().GetRenderer().EndFrame();
     }

@@ -8,11 +8,13 @@
 
 struct Material
 {
-    float4 color;
+    float4 baseColor;
+    float3 specularColor;
+    float shininess;
+    float3 emissiveColor;
+    float normalStrength;
     float2 tiling;
     float2 offset;
-    float shininess;
-    float3 padding;
 };
 
 struct Light
@@ -100,6 +102,6 @@ void calculateLighting(Light light, Material material, float3 position, float3 N
     // light arriving at the surface
     float3 radiance = light.color * light.intensity * attenuation;
 
-    diffuse = calculateDiffuse(radiance, N, L);
-    specular = calculateSpecular(radiance, N, L, V, material);
+    diffuse += calculateDiffuse(radiance, N, L);
+    specular += calculateSpecular(radiance, N, L, V, material);
 }

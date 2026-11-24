@@ -4,12 +4,13 @@
 #include "pch.h"
 #include "framework.h"
 #include "Engine.h"
-
+		
 namespace nu
 {
 	bool Engine::Initialize()
 	{
 		m_renderer.Initialize("Game Engine", 2048, 1080);
+		m_editor.Initialize(m_renderer);
 		m_particleSystem.Initialize();
 		m_audio.Initialize();
 		m_input.Initialize();
@@ -23,6 +24,7 @@ namespace nu
 		m_audio.Shutdown();
 		m_particleSystem.Shutdown();
 		m_renderer.Shutdown();
+		m_editor.Shutdown();
 	}
 
 	void Engine::Update()

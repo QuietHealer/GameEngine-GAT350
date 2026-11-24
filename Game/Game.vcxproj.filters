@@ -30,13 +30,22 @@
     <None Include="..\Build\Assets\scenes\scene.json">
       <Filter>Assets</Filter>
     </None>
-    <None Include="..\Build\Assets\Material\ogre.instance.json">
+    <None Include="..\Build\Assets\Materials\phong.material.json">
       <Filter>Assets\Material</Filter>
     </None>
-    <None Include="..\Build\Assets\Material\phong.material.json">
+    <None Include="..\Build\Assets\Materials\ground.instance.json">
       <Filter>Assets\Material</Filter>
     </None>
-    <None Include="..\Build\Assets\Material\squirrel.instance.json">
+    <None Include="..\Build\Assets\Materials\lava.instance.json">
+      <Filter>Assets\Material</Filter>
+    </None>
+    <None Include="..\Build\Assets\Materials\multi.material.json">
+      <Filter>Assets\Material</Filter>
+    </None>
+    <None Include="..\Build\Assets\Materials\phong-normal.material.json">
+      <Filter>Assets\Material</Filter>
+    </None>
+    <None Include="..\Build\Assets\Materials\ogre.instance.json">
       <Filter>Assets\Material</Filter>
     </None>
   </ItemGroup>

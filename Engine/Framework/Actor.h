@@ -49,7 +49,6 @@ namespace nu
         void SetRotation(glm::vec3 rotation) { m_transform.SetRotation(rotation); }
         void SetScale(glm::vec3 scale) { m_transform.scale = scale; }
 
-        const std::string& GetName() const { return m_name; }
         void SetTag(const std::string& tag) { m_tag = tag; }
         const std::string& GetTag() const { return m_tag; }
 
@@ -63,7 +62,8 @@ namespace nu
         
         bool GetPersistent() { return m_persistent; }
 
-        virtual void Read(const json::value_t& value) override;
+        void Read(const json::value_t& value) override;
+        void UpdateGui() override;
 
         void ADDComponent(std::unique_ptr<Component> component);
         

@@ -5,7 +5,7 @@
 
 namespace nu 
 {
-
+    FACTORY_REGISTER(CameraControllerComponent)
 
 void CameraControllerComponent::Update(float dt)
 {
@@ -42,4 +42,11 @@ void CameraControllerComponent::Read(const json::value_t& value)
     JSON_READ_NAME(value, "Speed", m_speed);
     JSON_READ_NAME(value, "sensitivity", m_sensitivity);
 }
+
+void CameraControllerComponent::UpdateGui()
+{
+    ImGui::SliderFloat("Speed", &m_speed, 0.1f, 10.0f);
+    ImGui::SliderFloat("Sensitivity", &m_sensitivity, 0.1f, 5.0f);
+}
+
 }

@@ -4,7 +4,7 @@
       "name": "Camera",
       "type": "Actor",
       "tag": "Camera",
-      "active": false,
+      "active": true,
       "transform": {
         "position": [ 0, 0, 5 ],
         "rotation": [ 0, 0, 0 ],
@@ -29,13 +29,13 @@
       "type": "Actor",
       "tag": "Light",
       "transform": {
-        "rotation": [ -60, 30, 0 ]
+        "rotation": [ 60, 150, 0 ]
       },
       "components": [
         {
           "type": "LightComponent",
           "light_type": "directional",
-          "color": [ 0.5, 0.5, 0.5 ],
+          "color": [ 1.0, 1.0, 1.0 ],
           "intensity": 1.0
         }
       ]
@@ -51,70 +51,94 @@
         {
           "type": "LightComponent",
           "light_type": "point",
-          "color": [ 1, 1, 1 ],
+          "color": [ 1, 0, 0 ],
           "intensity": 1.0,
-          "range": 40.0
+          "range": 200.0
         }
       ]
     },
     {
-      "name": "Ogre",
+      "name": "House_2",
       "type": "Actor",
-      "tag": "Ogre",
+      "tag": "House_2",
+      "transform": {
+        "position": [ 0, -5, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/House_2.fbx"
+        }
+      ]
+    },
+    {
+      "name": "House_1",
+      "type": "Actor",
+      "tag": "House_1",
+      "transform": {
+        "position": [ 2, -1, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/House_1.fbx"
+        }
+      ]
+    },
+    {
+      "name": "House_3",
+      "type": "Actor",
+      "tag": "House_3",
+      "transform": {
+        "position": [ 5, -5, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/House_3.fbx"
+        }
+      ]
+    },
+    {
+      "name": "House_4",
+      "type": "Actor",
+      "tag": "House_4",
+      "transform": {
+        "position": [ -2, -1, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/House_4.fbx"
+        }
+      ]
+    },
+    {
+      "name": "Bell_Tower",
+      "type": "Actor",
+      "tag": "Bell_Tower",
+      "transform": {
+        "position": [ -2, 3, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/Bell_Tower.fbx"
+        }
+      ]
+    },
+    {
+      "name": "Sphere",
+      "type": "Actor",
+      "tag": "Sphere",
       "transform": {
         "position": [ 0, 0, 0 ]
       },
       "components": [
         {
           "type": "ModelComponent",
-          "model": "models/ogre.obj",
-          "materials": [ "materials/ogre.instance.json" ]
-        }
-      ]
-    },
-    {
-      "name": "Squirrel",
-      "type": "Actor",
-      "tag": "Squirrel",
-      "transform": {
-        "position": [ 2, -1, 0 ],
-        "scale": [ 0.4, 0.4, 0.4 ]
-      },
-      "components": [
-        {
-          "type": "ModelComponent",
-          "model": "models/squirrel.glb",
-          "materials": [ "materials/squirrel.instance.json" ]
-        }
-      ]
-    },
-    {
-      "name": "Helmet",
-      "type": "Actor",
-      "tag": "Squirrel",
-      "transform": {
-        "position": [ 0, 0, 0 ],
-        "scale": [ 0.4, 0.4, 0.4 ]
-      },
-      "components": [
-        {
-          "type": "ModelComponent",
-          "model": "models/flight-helmet/flighthelmet.gltf"
-        }
-      ]
-    },
-    {
-      "name": "Cubone",
-      "type": "Actor",
-      "tag": "Squirrel",
-      "transform": {
-        "position": [ -2, -1, 0 ],
-        "scale": [ 0.4, 0.4, 0.4 ]
-      },
-      "components": [
-        {
-          "type": "ModelComponent",
-          "model": "models/cubone.glb"
+          "model": "models/sphere.obj",
+          "materials": [ "materials/lava.instance.json" ]
         }
       ]
     }

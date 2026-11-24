@@ -1,5 +1,6 @@
 #pragma once
 #include "Actor.h"
+#include "Editor/Editor.h"
 
 #include <vector>
 #include <string>
@@ -7,13 +8,14 @@
 
 namespace nu
 {
-	class Scene
+	class Scene : public IGui
 	{
 	public:
 		void AddActor(std::unique_ptr<Actor> actor);
 		void RemoveAllActors(bool forse = false);
 
 		bool Load(const std::string& sceneName);
+		void UpdateGui() override;
 
 		void Update(float dt);
 		void Draw(const class Renderer& renderer);
@@ -22,7 +24,9 @@ namespace nu
 		T* GetActorByName(const std::string& name);
 
 		template<typename T = Actor>
-		std::vector<T*> GetActorByTag(const std::string& name);
+		std::vector<T*> GetActorsByTag(const std::string& name);
+
+		const auto& GetActors() const { return m_actors; }
 
 		void SetGame(class Game* game) { m_game = game; }
 		class Game* GetGame() { return m_game; }
@@ -31,8 +35,9 @@ namespace nu
 		std::vector<std::unique_ptr<Actor>> m_actors;
 		std::vector<std::unique_ptr<Actor>> m_pendingActors;
 
-
 		class Game* m_game{ nullptr };
+
+		glm::vec3 m_ambientLight{ 0.2f };
 	};
 
 	template<typename T>
@@ -50,18 +55,18 @@ namespace nu
 		return nullptr;
 	}
 	template<typename T>
-	inline std::vector<T*> Scene::GetActorByTag(const std::string& tag)
+	inline std::vector<T*> Scene::GetActorsByTag(const std::string& tag)
 	{
 		std::vector<T*> result;
 		for (auto& actor : m_actors)
 		{
 			T* actorT = dynamic_cast<T*>(actor.get());
-			if (actorT && actorT->m_name == tag)
+			if (actorT && actorT->m_tag == tag)
 			{
 				result.push_back(actorT);
 			}
 		}
 
-		return std::vector<T*>();
+		return result;
 	}
 }
