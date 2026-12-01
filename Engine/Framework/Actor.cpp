@@ -117,6 +117,8 @@ namespace nu
         ImGui::Text("Tag: %s", m_tag.c_str());
         ImGui::Separator();
 
+        m_transform.UpdateGui();
+
         // components information
         for (auto& component : m_components)
         {

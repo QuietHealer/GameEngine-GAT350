@@ -37,12 +37,21 @@ namespace nu
 		// texture slots in sampler order, slot 0 = register(t0, space2)
 		JSON_READ_NAME(document, "textures", m_textureSlots);
 
-		m_defaultTexture = Resources().Get<Texture>("textures/default.png", renderer);
-		if (!m_defaultTexture)
+		for (const auto& textureSlot : m_textureSlots)
 		{
-			std::cerr << "Could not load default texture for Material: " << filename << std::endl;
-			return false;
+			auto texture = (textureSlot == "normal_mape") ? 
+				Resources().Get<Texture>("textures/default_normal.png", renderer) :
+				Resources().Get<Texture>("textures/default.png", renderer);
+
+			if (!texture)
+			{
+				std::cerr << "Could not load default texture for Material: " << filename << std::endl;
+				return false;
+			}
+
+			m_defaultTextures.push_back(texture);
 		}
+
 
 		// shaders
 		std::string vertexShaderName;
@@ -66,6 +75,11 @@ namespace nu
 		m_pipeline.AddVertexAttribute(1, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2, offsetof(Model::Vertex, texcoord));
 		m_pipeline.AddVertexAttribute(2, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3, offsetof(Model::Vertex, normal));
 		m_pipeline.AddVertexAttribute(3, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3, offsetof(Model::Vertex, tangent));
+
+		if (JSON_HAS_NAME(document, "pipeline"))
+		{
+			m_pipeline.Read(JSON_GET_NAME(document, "pipeline"));
+		}
 
 		if (!m_pipeline.Create(*m_vertexShader, *m_fragmentShader, renderer.GetGPUDevice(), renderer.GetWindow()))
 		{

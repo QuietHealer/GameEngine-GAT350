@@ -1,0 +1,33 @@
+{
+  "actors": [
+    {
+      "name": "Light",
+      "type": "Actor",
+      "tag": "Light",
+      "transform": {
+        "rotation": [ 60, 150, 0 ]
+      },
+      "components": [
+        {
+          "type": "LightComponent",
+          "light_type": "directional",
+          "color": [ 1.0, 1.0, 1.0 ],
+          "intensity": 1.0
+        }
+      ]
+    },
+    {
+      "name": "Helmet",
+      "type": "Actor",
+      "transform": {
+        "position": [ 0, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/flight-helmet/flighthelmet.gltf"
+        }
+      ]
+    }
+  ]
+}

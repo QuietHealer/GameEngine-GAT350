@@ -1,10 +1,10 @@
 #pragma once
 
-#define MAX_LIGHTS 8
-
 #define LIGHT_DIRECTIONAL  0
 #define LIGHT_POINT        1
 #define LIGHT_SPOT         2
+
+#define MAX_LIGHTS 8
 
 struct Material
 {
@@ -15,6 +15,7 @@ struct Material
     float normalStrength;
     float2 tiling;
     float2 offset;
+    float4 params;
 };
 
 struct Light
