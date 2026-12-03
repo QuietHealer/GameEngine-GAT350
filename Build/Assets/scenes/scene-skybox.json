@@ -30,8 +30,8 @@
       "tag": "Camera",
       "active": false,
       "transform": {
-        "position": [ 0, 3, 5 ],
-        "rotation": [ -35, 0, 0 ],
+        "position": [ 0, 0, 5 ],
+        "rotation": [ 0, 0, 0 ],
         "scale": [ 1, 1, 1 ]
       },
       "components": [
@@ -39,7 +39,8 @@
           "type": "CameraComponent",
           "fov": 70,
           "near_plane": 0.001,
-          "far_plane": 5000
+          "far_plane": 5000,
+          "aspect_ratio": 1
         }
       ]
     },
@@ -110,8 +111,8 @@
       "components": [
         {
           "type": "ModelComponent",
-          "model": "models/sphere.obj",
-          "materials": [ "materials/lava.instance.json" ]
+          "model": "models/cube.obj",
+          "materials": [ "materials/rtt.instance.json" ]
         }
       ]
     }

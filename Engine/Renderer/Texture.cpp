@@ -42,7 +42,8 @@ namespace nu
 			return false;
 		}
 
-		return true;
+		// create texture sampler
+		return CreateSampler();
 	}
 
 	bool Texture::Load(const std::string& filename, const Renderer& renderer)

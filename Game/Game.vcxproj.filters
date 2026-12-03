@@ -69,5 +69,20 @@
     <None Include="..\Build\Assets\Materials\reflection.instance.json">
       <Filter>Assets\Material</Filter>
     </None>
+    <None Include="..\Build\Assets\Materials\rtt.instance.json">
+      <Filter>Assets\Material</Filter>
+    </None>
+    <None Include="..\Build\Assets\Materials\postprocess.instance.json">
+      <Filter>Assets\Material</Filter>
+    </None>
+    <None Include="..\Build\Assets\Materials\postprocess.material.json">
+      <Filter>Assets\Material</Filter>
+    </None>
+    <None Include="..\Build\Assets\Materials\refraction.instance.json">
+      <Filter>Assets\Material</Filter>
+    </None>
+    <None Include="..\Build\Assets\Materials\refraction.material.json">
+      <Filter>Assets\Material</Filter>
+    </None>
   </ItemGroup>
 </Project>

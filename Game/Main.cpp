@@ -17,6 +17,9 @@
 #include <glm/gtx/euler_angles.hpp>
 #include <glm/gtx/transform.hpp>
 
+//#define RTT
+#define POST_PROCESS
+
 using namespace nu;
 
 int main()
@@ -32,13 +35,18 @@ int main()
     colorTexture->Create(
         512,
         512,
+        //renderer.GetWidth(),
+        //renderer.GetHeight(),
         SDL_GPU_TEXTUREFORMAT_B8G8R8A8_UNORM,
         SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER,
         renderer
     );
+    Resources().AddResource("render_texture", colorTexture);
 
     auto depthTexture = std::make_shared<Texture>();
     depthTexture->Create(
+        //renderer.GetWidth(),
+        //renderer.GetHeight(),
         512,
         512,
         SDL_GPU_TEXTUREFORMAT_D32_FLOAT,
@@ -84,14 +92,70 @@ int main()
         Engine::Get().GetEditor().Update(scene);
 
         // RENDER
-        renderer.BeginFrame();
+#ifdef RTT
+        if (renderer.BeginFrame())
+        {
+            // render to texture
+            scene.GetActorByName("CameraA")->SetActive(false);
+            scene.GetActorByName("CameraB")->SetActive(true);
+            scene.GetActorByName("Cube")->SetActive(false);
 
-        scene.Draw(renderer);
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
 
-        renderer.EndRenderPass();
-        Engine::Get().GetEditor().Draw(renderer);
+            // render to screen
+            scene.GetActorByName("CameraA")->SetActive(true);
+            scene.GetActorByName("CameraB")->SetActive(false);
+            scene.GetActorByName("Cube")->SetActive(true);
 
-        renderer.EndFrame();
+            renderer.BeginRenderPass();
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
+
+            Engine::Get().GetEditor().Draw(renderer);
+            renderer.EndFrame();
+        }
+#elif  defined(POST_PROCESS)
+        if (renderer.BeginFrame())
+        {
+            // render to texture
+            scene.GetActorByName("CameraA")->SetActive(false);
+            scene.GetActorByName("CameraB")->SetActive(true);
+            //scene.GetActorByName("Sphere")->SetActive(false);
+
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
+
+            // render to screen
+            scene.GetActorByName("CameraA")->SetActive(true);
+            scene.GetActorByName("CameraB")->SetActive(false);
+            //scene.GetActorByName("Sphere")->SetActive(true);
+
+            renderer.BeginRenderPass();
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
+
+            Engine::Get().GetEditor().Draw(renderer);
+            renderer.EndFrame();
+        }
+
+#else
+        if (renderer.BeginFrame())
+        {
+            renderer.BeginFrame();
+            renderer.BeginRenderPass();
+
+            scene.Draw(renderer);
+
+            renderer.EndRenderPass();
+            Engine::Get().GetEditor().Draw(renderer);
+
+            renderer.EndFrame();
+        }
+
+#endif
     }
 
 

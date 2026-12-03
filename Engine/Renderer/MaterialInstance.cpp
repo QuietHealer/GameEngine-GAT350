@@ -56,6 +56,7 @@ namespace nu
 		JSON_READ_NAME(document, "emissive_color", m_data.emissiveColor);
 		JSON_READ_NAME(document, "tiling", m_data.tiling);
 		JSON_READ_NAME(document, "offset", m_data.offset);
+		JSON_READ_NAME(document, "params", m_data.params);
 
 		// textures by slot name: "textures": { "base_map": "textures/brick.png" }
 		if (JSON_HAS_NAME(document, "textures"))
@@ -125,7 +126,8 @@ namespace nu
 		ImGui::ColorEdit3("Specular Color", glm::value_ptr(m_data.specularColor));
 		ImGui::SliderFloat("Shininess", &m_data.shininess, 2, 256);
 		ImGui::ColorEdit3("Emissive Color", glm::value_ptr(m_data.emissiveColor));
-		//ImGui::SliderFloat
+		//ImGui::SliderFloat("NormalStrength", &m_data.normalStrength, 0);
+		ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling));
 
 		ImGui::TextColored({ 0,1,0,1 }, "Textures");
 		for (size_t i = 0; i < m_textures.size(); i++)

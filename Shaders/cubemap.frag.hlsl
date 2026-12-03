@@ -11,6 +11,5 @@ struct Input
  
 float4 main(Input input) : SV_Target0
 {
-    return float4(1, 1, 1, 1);
-    //cubemap_texture.Sample(cubemap_sampler, input.TexCoord);
+    return cubemap_texture.Sample(cubemap_sampler, input.TexCoord);
 }

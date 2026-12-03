@@ -22,6 +22,21 @@ namespace nu
 
 		const std::map<std::string, res_t<Resource>>& GetAll() const { return m_resources; }
 
+		bool AddResource(const std::string& name, const res_t<Resource>& resource)
+		{
+			auto iter = m_resources.find(name);
+			if (iter != m_resources.end())
+			{
+				std::cerr << "Resource already exists" << name << std::endl;
+				return false;
+			}
+
+			resource->SetName(name);
+			m_resources[name] = resource;
+
+			return true;
+		}
+
 	private:
 		friend class Singleton<ResourceManager>;
 

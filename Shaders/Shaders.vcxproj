@@ -61,6 +61,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Lighting.hlsli" />
+    <FxCompile Include="fullscreen.vert.hlsl" />
+    <FxCompile Include="postprocess.frag.hlsl" />
     <FxCompile Include="skybox.vert.hlsl" />
     <FxCompile Include="uniforms.hlsli">
       <FileType>Document</FileType>

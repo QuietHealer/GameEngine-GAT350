@@ -1,10 +1,6 @@
 {
 	"type": "material",
-	"vertex_shader": "shaders/skybox.vert",
+	"vertex_shader": "shaders/reflection.vert",
 	"fragment_shader": "shaders/cubemap.frag",
-	"textures": [ "cube_map" ],
-	"pipeline": {
-		"fill"
-	}
-
+	"textures": [ "cube_map" ]
 }

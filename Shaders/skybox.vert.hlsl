@@ -1,6 +1,6 @@
 #include "uniforms.hlsli"
 
-cbuffer FrameUniforms : register(FRAME_SLOT, FRAGMENT_UNIFORM_SPACE)
+cbuffer FrameUniforms : register(FRAME_SLOT, VERTEX_UNIFORM_SPACE)
 {
     Frame frame;
 };
