@@ -33,10 +33,8 @@ int main()
 
     auto colorTexture = std::make_shared<Texture>();
     colorTexture->Create(
-        512,
-        512,
-        //renderer.GetWidth(),
-        //renderer.GetHeight(),
+        renderer.GetWidth(),
+        renderer.GetHeight(),
         SDL_GPU_TEXTUREFORMAT_B8G8R8A8_UNORM,
         SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER,
         renderer
@@ -45,10 +43,10 @@ int main()
 
     auto depthTexture = std::make_shared<Texture>();
     depthTexture->Create(
-        //renderer.GetWidth(),
-        //renderer.GetHeight(),
-        512,
-        512,
+        renderer.GetWidth(),
+        renderer.GetHeight(),
+        //512,
+        //512,
         SDL_GPU_TEXTUREFORMAT_D32_FLOAT,
         SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET,
         renderer
@@ -120,21 +118,14 @@ int main()
         if (renderer.BeginFrame())
         {
             // render to texture
-            scene.GetActorByName("CameraA")->SetActive(false);
-            scene.GetActorByName("CameraB")->SetActive(true);
-            //scene.GetActorByName("Sphere")->SetActive(false);
-
             renderer.BeginRenderPass(*colorTexture, *depthTexture);
             scene.Draw(renderer);
             renderer.EndRenderPass();
 
             // render to screen
-            scene.GetActorByName("CameraA")->SetActive(true);
-            scene.GetActorByName("CameraB")->SetActive(false);
-            //scene.GetActorByName("Sphere")->SetActive(true);
-
             renderer.BeginRenderPass();
-            scene.Draw(renderer);
+            scene.GetActorByName("PostProcess")->Draw(renderer);
+            //scene.Draw(renderer);
             renderer.EndRenderPass();
 
             Engine::Get().GetEditor().Draw(renderer);

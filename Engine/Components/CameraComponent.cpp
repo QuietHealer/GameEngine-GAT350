@@ -21,7 +21,15 @@ namespace nu
 		glm::vec3 forward = m_owner->GetTransform().Forward();
 
 		m_view = glm::lookAtRH(m_owner->GetTransform().position, m_owner->GetTransform().position + forward, glm::vec3{0, 1, 0});
-		m_projection = glm::perspective(glm::radians(m_fov), m_aspectRatio, 0.01f, 200.0f);
+		
+		if (m_projectionType == ProjetionType::Perspetive)
+		{
+		m_projection = glm::perspectiveRH_ZO(glm::radians(m_fov), m_aspectRatio, m_nearPlane, m_farPlane);
+		}
+		else if (m_projectionType == ProjetionType::Orthographic)
+		{
+			float halfHeight = m_size;
+		}
 	}
 
 	void CameraComponent::Draw(const Renderer& renderer)
@@ -38,9 +46,18 @@ namespace nu
 
 	void CameraComponent::UpdateGui()
 	{
-		ImGui::DragFloat("FCV", &m_fov, 0.1f);
+		ImGui::Combo("Projection", (int*)&m_projectionType, "Perspetive\0Orthographic\0");
+		if (m_projectionType == ProjetionType::Perspetive)
+		{
+			ImGui::DragFloat("FOV", &m_fov, 0.1f);
+		}
+		else if (m_projectionType == ProjetionType::Orthographic)
+		{
+			ImGui::DragFloat("Size", &m_size, 0.1f);
+		}
+
 		ImGui::DragFloat("Near Plane", &m_nearPlane, 1.0f);
 		ImGui::DragFloat("Far Plane", &m_farPlane, 1.0f);
-		ImGui::DragFloat("Far Plane", &m_farPlane, 1.0f);
+		ImGui::DragFloat("aspect_ratio", &m_aspectRatio, 1.0f);
 	}
 }

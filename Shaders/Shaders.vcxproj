@@ -67,6 +67,7 @@
     <FxCompile Include="uniforms.hlsli">
       <FileType>Document</FileType>
     </FxCompile>
+    <None Include="utils.hlsli" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>

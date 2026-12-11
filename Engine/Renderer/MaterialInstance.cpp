@@ -122,12 +122,36 @@ namespace nu
 
 	void MaterialInstance::UpdateGui()
 	{
-		ImGui::ColorEdit4("Base Color", glm::value_ptr(m_data.baseColor));
-		ImGui::ColorEdit3("Specular Color", glm::value_ptr(m_data.specularColor));
-		ImGui::SliderFloat("Shininess", &m_data.shininess, 2, 256);
-		ImGui::ColorEdit3("Emissive Color", glm::value_ptr(m_data.emissiveColor));
-		//ImGui::SliderFloat("NormalStrength", &m_data.normalStrength, 0);
-		ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling));
+		if (m_material->GetMaterialType() == MaterialType::Lit)
+		{
+			ImGui::ColorEdit4("Base Color", glm::value_ptr(m_data.baseColor));
+			ImGui::ColorEdit3("Specular Color", glm::value_ptr(m_data.specularColor));
+			ImGui::SliderFloat("Shininess", &m_data.shininess, 2, 256);
+			ImGui::ColorEdit3("Emissive Color", glm::value_ptr(m_data.emissiveColor));
+			//ImGui::SliderFloat("NormalStrength", &m_data.normalStrength, 0);
+			ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling));
+
+		}
+		else if(m_material->GetMaterialType() == MaterialType::PostProcess)
+		{
+			ImGui::ColorEdit4("Base Color", glm::value_ptr(m_data.baseColor));
+			ImGui::CheckboxFlags("Tint", &m_data.iparams[0], (uint32_t)PostProcess::TINT);
+			ImGui::CheckboxFlags("Invert", &m_data.iparams[0], (uint32_t)PostProcess::INVERT);
+			ImGui::CheckboxFlags("Grayscale", &m_data.iparams[0], (uint32_t)PostProcess::GRAYSCALE);
+		}
+		else if (m_material->GetMaterialType() == MaterialType::Skybox)
+		{
+			//
+		}
+
+
+		ImGui::DragFloat("Param 1", &m_data.params[1], 0.1f);
+
+		
+		//ImGui::CheckboxFlags
+
+	/*	ImGui::
+		ImGui::*/
 
 		ImGui::TextColored({ 0,1,0,1 }, "Textures");
 		for (size_t i = 0; i < m_textures.size(); i++)

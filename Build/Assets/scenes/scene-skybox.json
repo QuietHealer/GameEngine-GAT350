@@ -45,7 +45,7 @@
       ]
     },
     {
-      "name": "Light",
+      "name": "LightA",
       "type": "Actor",
       "tag": "Light",
       "transform": {
@@ -61,6 +61,23 @@
       ]
     },
     {
+      "name": "LightB",
+      "type": "Actor",
+      "tag": "Light",
+      "transform": {
+        "position": [ 5, 5, 0 ]
+      },
+      "components": [
+        {
+          "type": "LightComponent",
+          "light_type": "point",
+          "color": [ 1, 0, 0 ],
+          "intensity": 1.0,
+          "range": 200.0
+        }
+      ]
+    },
+    {
       "name": "Skybox",
       "type": "Actor",
       "components": [
@@ -68,6 +85,36 @@
           "type": "ModelComponent",
           "model": "models/cube.obj",
           "materials": [ "materials/skybox.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Sphere",
+      "type": "Actor",
+      "tag": "Sphere",
+      "transform": {
+        "position": [ 5, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/sphere.obj",
+          "materials": [ "materials/lava.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Sphere",
+      "type": "Actor",
+      "tag": "Sphere",
+      "transform": {
+        "position": [ -5, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/sphere.obj",
+          "materials": [ "materials/ground.instance.json" ]
         }
       ]
     },
@@ -113,6 +160,21 @@
           "type": "ModelComponent",
           "model": "models/cube.obj",
           "materials": [ "materials/rtt.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "PostProcess",
+      "type": "Actor",
+      "tag": "PostProcess",
+      "transform": {
+        "position": [ 0, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/quad.obj",
+          "materials": [ "materials/postprocess.instance.json" ]
         }
       ]
     }

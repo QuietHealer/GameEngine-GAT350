@@ -1,5 +1,6 @@
 {
 	"type": "material",
+	"material_type": "post_process",
 	"vertex_shader": "shaders/fullscreen.vert",
 	"fragment_shader": "shaders/postprocess.frag",
 	"textures": [ "base_map" ],
